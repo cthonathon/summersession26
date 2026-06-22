@@ -15,3 +15,4 @@ This repository contains scripts and materials for a classroom project on Chicag
 3. `3_modeling.R`
 4. `4_evaluation.R`
 5. `5_dashboard.R`
+6. `run_pipeline.R` runs scripts 1 - 4 (but not the dashboard)
