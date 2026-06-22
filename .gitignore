@@ -1,0 +1,7 @@
+.Rhistory
+.RData
+.Rproj.user
+.RDataTmp
+.DS_Store
+
+data/*.RDS
