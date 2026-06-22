@@ -1,5 +1,5 @@
 # 1. Read in model scores
-scores <- readRDS('~/model_scores.RDS')
+scores <- readRDS('data/model_scores.RDS')
 scores <- scores[!is.na(scores$community),]
 
 # 2. Rank targets by efficiency and by fairness
@@ -24,4 +24,4 @@ baseline <- mean(scores$fail_risk)
 # 5. Export data for R Shiny app
 saveRDS(list(efficient = efficient,
              fair = fair,
-             baseline = baseline),file='results.RDS')
+             baseline = baseline),file='data/results.RDS')

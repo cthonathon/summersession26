@@ -1,7 +1,7 @@
 # 1. Read in training and scoring data
 
-training_data <- readRDS('~/training_data.RDS')
-scoring_data <- readRDS('~/scoring_data.RDS')
+training_data <- readRDS('data/training_data.RDS')
+scoring_data <- readRDS('data/scoring_data.RDS')
 
 # 2. Define logistic regression model for failure
 
@@ -17,5 +17,5 @@ scores <- cbind(scoring_data,fail_risk=scores)
 
 # 4. Save the scores and the model
 
-saveRDS(fail_model,'~/model_object.RDS')
-saveRDS(scores,'~/model_scores.RDS')
+saveRDS(fail_model,'data/model_object.RDS')
+saveRDS(scores,'data/model_scores.RDS')

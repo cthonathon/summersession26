@@ -35,12 +35,12 @@ inspections <- do.call(rbind, all_chunks)
 # 4. Reformat date and save file
 inspections$inspection_date <- as.Date(inspections$inspection_date)
 cat("Total rows:", nrow(inspections), "\n")
-saveRDS(inspections,'~/inspections_raw.RDS')
+saveRDS(inspections,'data/inspections_raw.RDS')
 
 # 5. Import community area shapefiles
 if (!require(sf)) install.packages('sf')
 require(sf)
 
 areas <- st_read('https://data.cityofchicago.org/resource/igwz-8jzy.geojson',quiet=TRUE)
-saveRDS(areas,'~/areas_raw.RDS')
+saveRDS(areas,'data/areas_raw.RDS')
 

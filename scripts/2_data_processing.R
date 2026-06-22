@@ -1,5 +1,5 @@
 # 1. Read in raw data from import stage, drop unneeded vars
-inspections <- readRDS("~/inspections_raw.RDS")
+inspections <- readRDS("data/inspections_raw.RDS")
 
 # 2. Standardize a few text fields to lower-case for matching
 to_lower_safe <- function(x) {
@@ -118,7 +118,7 @@ restaurant_sf <- st_as_sf(
   crs = 4326,
   remove = FALSE)
 
-areas <- readRDS('~/areas_raw.RDS')
+areas <- readRDS('data/areas_raw.RDS')
 community_areas <- st_transform(areas, st_crs(restaurant_sf))
 scoring_data <- st_join(restaurant_sf, community_areas, join = st_within)
 
@@ -130,5 +130,5 @@ scoring_data <- scoring_data[,c('unique_id','dba_name','license_','address',
                                 'prior_fails','community','latitude','longitude')]
 
 # 8. Save training data and scoring data
-saveRDS(training_data,'~/training_data.RDS')
-saveRDS(scoring_data,'~/scoring_data.RDS')
+saveRDS(training_data,'data/training_data.RDS')
+saveRDS(scoring_data,'data/scoring_data.RDS')

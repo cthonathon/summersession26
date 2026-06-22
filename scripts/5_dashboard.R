@@ -1,10 +1,14 @@
+if (!require(shiny)) install.packages('shiny')
+if (!require(leaflet)) install.packages('leaflet')
+if (!require(sf)) install.packages('sf')
+
 library(shiny)
 library(leaflet)
 library(sf)
 
-efficient <- readRDS("~/results.RDS")$efficient
-fair <- readRDS("~/results.RDS")$fair
-baseline <- readRDS("~/results.RDS")$baseline
+efficient <- readRDS("data/results.RDS")$efficient
+fair <- readRDS("data/results.RDS")$fair
+baseline <- readRDS("data/results.RDS")$baseline
 
 ui <- fluidPage(
   titlePanel("Chicago Restaurant Inspection Dashboard"),
@@ -14,7 +18,7 @@ ui <- fluidPage(
       width = 12,
       radioButtons(
         inputId = "method",
-        label = "Choose a targeting method:",
+        label = "Choose a targeting method for next 730 inspections:",
         choices = c("Efficient" = "efficient", "Fair" = "fair"),
         selected = "efficient",
         inline = TRUE
@@ -43,7 +47,7 @@ ui <- fluidPage(
     column(
       width = 6,
       wellPanel(
-        h4("Fairness"),
+        h4("Geographic Fairness"),
         textOutput("fairness_text"),
         textOutput("fairness_context")
       )
@@ -67,6 +71,8 @@ server <- function(input, output, session) {
   
   observe({
     sel <- selected_data()
+    marker_color <- if (input$method == "efficient") "firebrick" else "navy"
+
     
     popup_text <- paste0(
       "<b>", sel$dba_name, "</b><br/>",
@@ -79,11 +85,14 @@ server <- function(input, output, session) {
     leafletProxy("map", data = sel) %>%
       clearMarkers() %>%
       addCircleMarkers(
+        data = sel,
         popup = popup_text,
         label = sel$dba_name,
         radius = 5,
         stroke = FALSE,
-        fillOpacity = 0.7
+        fillOpacity = 0.7,
+        color = marker_color,
+        fillColor = marker_color
       )
   })
   
